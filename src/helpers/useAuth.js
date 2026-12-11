@@ -9,6 +9,7 @@ import { isAuthError, isNetworkError } from "./networkError";
 import apiClient from "./ApiClient";
 
 const REFRESH_DEBOUNCE_MS = 30_000;
+export const REFRESH_RETURN_PATH_KEY = "kadeshfood_refresh_return_path";
 
 export default function useAuth() {
   const location = useLocation();
@@ -33,9 +34,11 @@ export default function useAuth() {
       if (role == "superadmin") {
         const res = await apiClient.post("/superadmin/refresh-token");
         const token = res.data.accessToken || res.data.newAccessToken;
-        if (token) {
-          saveAuthTokens({ accessToken: token });
-        }
+        // refreshToken is only present when the back rotated it (sliding session).
+        saveAuthTokens({
+          accessToken: token,
+          refreshToken: res.data.refreshToken,
+        });
       } else {
         const res = await apiClient.post("/auth/refresh-token");
         const userDetails = res.data.userDetails;
@@ -43,9 +46,11 @@ export default function useAuth() {
           saveUserDetailsInLocalStorage(userDetails);
         }
         const token = res.data.newAccessToken || res.data.accessToken;
-        if (token) {
-          saveAuthTokens({ accessToken: token });
-        }
+        // refreshToken is only present when the back rotated it (sliding session).
+        saveAuthTokens({
+          accessToken: token,
+          refreshToken: res.data.refreshToken,
+        });
       }
     } catch (error) {
       console.error("Token refresh failed:", error);
@@ -55,6 +60,15 @@ export default function useAuth() {
       }
 
       if (isAuthError(error) && location.pathname !== "/refresh") {
+        // Remember where the user was so "Refresh page" can send them back.
+        try {
+          sessionStorage.setItem(
+            REFRESH_RETURN_PATH_KEY,
+            `${location.pathname}${location.search}${location.hash}`
+          );
+        } catch {
+          // sessionStorage unavailable (private mode); fall back to default path.
+        }
         navigate("/refresh", { replace: true });
       }
     } finally {
