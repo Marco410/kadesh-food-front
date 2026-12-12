@@ -56,7 +56,7 @@ export const getNavbarItems = (t) => [
       SCOPES.ORDER_STATUS,
       SCOPES.ORDER_STATUS_DISPLAY,
     ],
-    features: [PLAN_FEATURES.POS],
+    features: [PLAN_FEATURES.POS, PLAN_FEATURES.ORDERS],
   },
   {
     type: "link",
@@ -153,7 +153,7 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const user = getUserDetailsInLocalStorage();
   const { role: userRole, scope, planFeautures } = user;
-  const userScopes = scope?.split(",");
+  const userScopes = scope?.split(",") || [];
   const userPlanFeatures = Array.isArray(planFeautures)
     ? planFeautures
     : planFeautures?.split(",") || [];

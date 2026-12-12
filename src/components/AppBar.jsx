@@ -56,7 +56,7 @@ export default function AppBar() {
 
   const user = getUserDetailsInLocalStorage();
   const { role: userRole, scope, planFeautures } = user;
-  const userScopes = scope?.split(",");
+  const userScopes = scope?.split(",") || [];
   const userPlanFeatures = Array.isArray(planFeautures)
   ? planFeautures
   : planFeautures?.split(",") || [];
@@ -114,7 +114,7 @@ export default function AppBar() {
       icon: <IconToolsKitchen3 stroke={iconStroke} />,
       link: "/dashboard/orders",
       scopes: [SCOPES.POS, SCOPES.ORDERS, SCOPES.ORDER_STATUS, SCOPES.ORDER_STATUS_DISPLAY],
-      features: [PLAN_FEATURES.ORDERS],
+      features: [PLAN_FEATURES.POS, PLAN_FEATURES.ORDERS],
     },
     {
       title: t("appbar.reservations"),
@@ -194,7 +194,8 @@ export default function AppBar() {
       description: "",
       icon: <IconReceiptTax stroke={iconStroke} />,
       link: "/dashboard/settings/tax-setup",
-      scopes: [PLAN_FEATURES.SETTINGS]
+      scopes: [SCOPES.SETTINGS],
+      features: [PLAN_FEATURES.SETTINGS],
     },
     {
       title: t("appbar.devices"),
