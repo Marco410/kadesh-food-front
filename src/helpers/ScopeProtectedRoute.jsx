@@ -4,6 +4,8 @@ import { PLAN_FEATURES } from "../config/scopes";
 
 const ScopeProtectedRoute = ({ children, scopes }) => {
   const user = getUserDetailsInLocalStorage();
+  if (!user) return <Navigate to="/login" replace />;
+
   const role = user.role;
   const userPlanFeatures = Array.isArray(user?.planFeautures)
   ? user?.planFeautures
@@ -28,7 +30,7 @@ const ScopeProtectedRoute = ({ children, scopes }) => {
     return children;
   }
 
-  const userScopes = new String(user.scope).split(",");
+  const userScopes = (user.scope || "").split(",").map((s) => s.trim());
 
   // check scopes
   const hasAccess = scopes?.some((scope)=>userScopes?.includes(scope));
