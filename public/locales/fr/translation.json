@@ -1,5 +1,6 @@
 {
   "login": {
+    "session_expired_notice": "Votre session est terminée. Reconnectez-vous pour continuer.",
     "title": "Connexion",
     "email_label": "Adresse e-mail",
     "email_placeholder": "Saisissez votre adresse e-mail ici...",
@@ -1458,11 +1459,11 @@
     "discount": "Remise"
   },
   "refresh_page": {
-    "title": "Session expirée",
-    "description": "Nous n'avons pas pu actualiser votre session automatiquement. Veuillez actualiser la page ou vous reconnecter pour continuer.",
-    "buttons": {
-      "refresh": "Actualiser la page",
-      "login_again": "Se reconnecter"
-    }
+    "reconnecting_title": "Reconnexion…",
+    "reconnecting_description": "Un instant, nous actualisons votre session.",
+    "unavailable_title": "Connexion impossible",
+    "unavailable_description": "Vérifiez votre connexion internet et réessayez.",
+    "retry": "Réessayer",
+    "go_to_login": "Aller à la connexion"
   }
 }

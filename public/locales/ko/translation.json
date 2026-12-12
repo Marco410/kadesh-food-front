@@ -1,5 +1,6 @@
 {
   "login": {
+    "session_expired_notice": "세션이 종료되었습니다. 계속하려면 다시 로그인하세요.",
     "title": "로그인",
     "email_label": "이메일",
     "email_placeholder": "이메일을 입력하세요...",
@@ -1458,12 +1459,12 @@
     "discount": "할인"
   },
   "refresh_page": {
-    "title": "세션이 만료되었습니다",
-    "description": "세션을 자동으로 새로 고칠 수 없습니다. 페이지를 새로 고치거나 다시 로그인해 주세요.",
-    "buttons": {
-      "refresh": "페이지 새로고침",
-      "login_again": "다시 로그인"
-    }
+    "reconnecting_title": "다시 연결하는 중…",
+    "reconnecting_description": "잠시만요, 세션을 새로 고치는 중입니다.",
+    "unavailable_title": "연결할 수 없습니다",
+    "unavailable_description": "인터넷 연결을 확인하고 다시 시도하세요.",
+    "retry": "다시 시도",
+    "go_to_login": "로그인으로 이동"
   }
 
 }

@@ -4,7 +4,7 @@ import Logo from "../assets/logo.svg";
 import LogoDark from "../assets/LogoDark.svg";
 import { toast } from "react-hot-toast";
 import { signIn } from "../controllers/auth.controller";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { isRestroUserAuthenticated } from "../helpers/AuthStatus";
 import {
   getUserDetailsInLocalStorage,
@@ -14,11 +14,15 @@ import { saveAuthTokens } from "../helpers/AuthTokens";
 import { SCOPES } from "../config/scopes";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../contexts/ThemeContext";
+import { consumeSessionReturnPath } from "../helpers/sessionManager";
+import { IconInfoCircle } from "@tabler/icons-react";
 
 export default function LoginPage() {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const sessionExpired = searchParams.get("session") === "expired";
 
   useEffect(() => {
     const restroAuthenticated = isRestroUserAuthenticated();
@@ -97,7 +101,15 @@ export default function LoginPage() {
         };
         saveUserDetailsInLocalStorage(user);
 
-        const { role, scope } = getUserDetailsInLocalStorage();
+        const { role, scope, username: signedInUsername } = getUserDetailsInLocalStorage();
+
+        // Back to where the session ended, if it was this same user.
+        const returnPath = consumeSessionReturnPath(signedInUsername);
+        if (returnPath) {
+          navigate(returnPath, { replace: true });
+          return;
+        }
+
         if (role == "admin") {
           navigate("/dashboard/home", {
             replace: true,
@@ -159,6 +171,13 @@ export default function LoginPage() {
               <img src={theme === "black" ? LogoDark : Logo} className="h-16" />
             </div>
           </div>
+
+          {sessionExpired && (
+            <div className="mt-4 flex items-start gap-2 rounded-xl bg-restro-gray px-3 py-2.5 text-sm text-restro-text">
+              <IconInfoCircle className="h-5 w-5 shrink-0" />
+              <span>{t("login.session_expired_notice")}</span>
+            </div>
+          )}
 
           <form className="mt-6" onSubmit={handleSubmit}>
             <div>
