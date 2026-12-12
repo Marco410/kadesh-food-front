@@ -18,6 +18,9 @@ import { useTranslation } from "react-i18next";
 import { useTheme } from "../contexts/ThemeContext";
 import { useScopeLabel } from "../helpers/scopeI18n";
 
+// USER is the owner's own module (admin only); the back rejects it for other users.
+const ASSIGNABLE_SCOPES = Object.values(SCOPES).filter((s) => s !== SCOPES.USER);
+
 export default function UsersPage() {
   const { t } = useTranslation();
   const scopeLabel = useScopeLabel();
@@ -61,7 +64,7 @@ export default function UsersPage() {
     const phone = phoneRef.current.value || null;
     const designation = designationRef.current.value || null;
 
-    const userScopes = selectedScopes;
+    const userScopes = selectedScopes.filter((s) => ASSIGNABLE_SCOPES.includes(s));
 
     if (!name) {
       toast.error(t("users.name_error"));
@@ -207,7 +210,7 @@ export default function UsersPage() {
     const phone = phoneUpdateRef.current.value;
     const designation = designationUpdateRef.current.value;
 
-    const userScopes = selectedScopes;
+    const userScopes = selectedScopes.filter((s) => ASSIGNABLE_SCOPES.includes(s));
 
     if (!name) {
       toast.error(t("users.name_error"));
@@ -479,7 +482,7 @@ export default function UsersPage() {
                 placeholder={t("users.scope_placeholder")}
               >
                 <option value="">{t("users.scope_select")}</option>
-                {Object.values(SCOPES).map((s) => (
+                {ASSIGNABLE_SCOPES.map((s) => (
                   <option key={s} value={s}>
                     {scopeLabel(s)}
                   </option>
@@ -638,7 +641,7 @@ export default function UsersPage() {
                 placeholder={t("users.scope_placeholder")}
               >
                 <option value="">{t("users.scope_select")}</option>
-                {Object.values(SCOPES).map((s) => (
+                {ASSIGNABLE_SCOPES.map((s) => (
                   <option key={s} value={s}>
                     {scopeLabel(s)}
                   </option>
