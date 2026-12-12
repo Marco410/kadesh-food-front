@@ -1,5 +1,6 @@
 {
   "login": {
+    "session_expired_notice": "Tu sesión terminó. Inicia sesión de nuevo para continuar.",
     "title": "Iniciar sesión",
     "email_label": "Correo electrónico",
     "email_placeholder": "Ingrese su correo electrónico aquí...",
@@ -1898,11 +1899,11 @@
   },
   "pos_offline_order_badge": "Pedido offline",
   "refresh_page": {
-    "title": "Sesión caducada",
-    "description": "No pudimos actualizar tu sesión automáticamente. Por favor, actualiza la página o inicia sesión nuevamente para continuar.",
-    "buttons": {
-      "refresh": "Actualizar página",
-      "login_again": "Iniciar sesión nuevamente"
-    }
+    "reconnecting_title": "Reconectando…",
+    "reconnecting_description": "Un momento, estamos actualizando tu sesión.",
+    "unavailable_title": "No pudimos conectar",
+    "unavailable_description": "Revisa tu conexión a internet e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "go_to_login": "Ir a iniciar sesión"
   }
 }

@@ -1,78 +1,26 @@
 import { useEffect, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import {
-  getUserDetailsInLocalStorage,
-  saveUserDetailsInLocalStorage,
-} from "./UserDetails";
-import { saveAuthTokens } from "./AuthTokens";
-import { isAuthError, isNetworkError } from "./networkError";
-import apiClient from "./ApiClient";
+import { useLocation } from "react-router-dom";
+import { recoverSession, redirectToLogin } from "./sessionManager";
 
 const REFRESH_DEBOUNCE_MS = 30_000;
-export const REFRESH_RETURN_PATH_KEY = "kadeshfood_refresh_return_path";
+const REFRESH_INTERVAL_MS = 13 * 60 * 1000;
 
 export default function useAuth() {
   const location = useLocation();
-  const navigate = useNavigate();
   const lastRefreshRef = useRef(0);
-  const isRefreshingRef = useRef(false);
-
-  const user = getUserDetailsInLocalStorage();
-  const role = user?.role || "";
 
   const safeRefresh = async ({ force = false } = {}) => {
     if (!navigator.onLine) return;
 
     const now = Date.now();
     if (!force && now - lastRefreshRef.current < REFRESH_DEBOUNCE_MS) return;
-    if (isRefreshingRef.current) return;
-
-    isRefreshingRef.current = true;
     lastRefreshRef.current = now;
 
-    try {
-      if (role == "superadmin") {
-        const res = await apiClient.post("/superadmin/refresh-token");
-        const token = res.data.accessToken || res.data.newAccessToken;
-        // refreshToken is only present when the back rotated it (sliding session).
-        saveAuthTokens({
-          accessToken: token,
-          refreshToken: res.data.refreshToken,
-        });
-      } else {
-        const res = await apiClient.post("/auth/refresh-token");
-        const userDetails = res.data.userDetails;
-        if (userDetails) {
-          saveUserDetailsInLocalStorage(userDetails);
-        }
-        const token = res.data.newAccessToken || res.data.accessToken;
-        // refreshToken is only present when the back rotated it (sliding session).
-        saveAuthTokens({
-          accessToken: token,
-          refreshToken: res.data.refreshToken,
-        });
-      }
-    } catch (error) {
-      console.error("Token refresh failed:", error);
-
-      if (isNetworkError(error)) {
-        return;
-      }
-
-      if (isAuthError(error) && location.pathname !== "/refresh") {
-        // Remember where the user was so "Refresh page" can send them back.
-        try {
-          sessionStorage.setItem(
-            REFRESH_RETURN_PATH_KEY,
-            `${location.pathname}${location.search}${location.hash}`
-          );
-        } catch {
-          // sessionStorage unavailable (private mode); fall back to default path.
-        }
-        navigate("/refresh", { replace: true });
-      }
-    } finally {
-      isRefreshingRef.current = false;
+    // "unavailable" (server down, network) keeps the user where they are;
+    // the next focus / interval / request tries again.
+    const outcome = await recoverSession();
+    if (outcome === "expired") {
+      redirectToLogin();
     }
   };
 
@@ -80,8 +28,11 @@ export default function useAuth() {
     safeRefresh({ force: true });
 
     const id = setInterval(() => {
-      safeRefresh({ force: true });
-    }, 13 * 60 * 1000);
+      // Hidden tabs don't poll; visibilitychange refreshes on return.
+      if (document.visibilityState === "visible") {
+        safeRefresh({ force: true });
+      }
+    }, REFRESH_INTERVAL_MS);
 
     return () => clearInterval(id);
   }, []);
