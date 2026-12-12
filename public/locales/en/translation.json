@@ -1,5 +1,6 @@
 {
   "login": {
+    "session_expired_notice": "Your session ended. Sign in again to continue.",
     "title": "Login",
     "email_label": "Email",
     "email_placeholder": "Enter Your email here...",
@@ -1880,11 +1881,11 @@
   },
   "pos_offline_order_badge": "Offline order",
   "refresh_page": {
-    "title": "Session Expired",
-    "description": "We couldn't refresh your session automatically. Please refresh the page or sign in again to continue.",
-    "buttons": {
-      "refresh": "Refresh Page",
-      "login_again": "Login Again"
-    }
+    "reconnecting_title": "Reconnecting…",
+    "reconnecting_description": "One moment, we're refreshing your session.",
+    "unavailable_title": "We couldn't connect",
+    "unavailable_description": "Check your internet connection and try again.",
+    "retry": "Try again",
+    "go_to_login": "Go to sign in"
   }
 }

@@ -12,7 +12,8 @@ apiClient.interceptors.request.use(
     // Add 'lang' as a query parameter from localStorage
     const lang = getLanguage();  // Get 'lang' from localStorage
 
-    if (lang) {
+    // Skip when already present (a request replayed after a token refresh).
+    if (lang && !/[?&]lang=/.test(config.url)) {
       const separator = config.url.includes('?') ? '&' : '?'; // Check if the URL already has query params
       config.url = `${config.url}${separator}lang=${lang}`;  // Append the 'lang' query param
     }

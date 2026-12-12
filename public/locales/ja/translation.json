@@ -1,5 +1,6 @@
 {
   "login": {
+    "session_expired_notice": "セッションが終了しました。続行するには再度サインインしてください。",
     "title": "ログイン",
     "email_label": "メールアドレス",
     "email_placeholder": "メールアドレスを入力してください...",
@@ -1458,12 +1459,12 @@
     "discount": "割引"
   },
   "refresh_page": {
-    "title": "セッションの有効期限が切れました",
-    "description": "セッションを自動的に更新できませんでした。ページを更新するか、再度ログインしてください。",
-    "buttons": {
-      "refresh": "ページを更新",
-      "login_again": "再ログイン"
-    }
+    "reconnecting_title": "再接続中…",
+    "reconnecting_description": "セッションを更新しています。少々お待ちください。",
+    "unavailable_title": "接続できませんでした",
+    "unavailable_description": "インターネット接続を確認して、もう一度お試しください。",
+    "retry": "再試行",
+    "go_to_login": "サインインへ"
   }
 
 }
